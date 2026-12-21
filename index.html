@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Iowa Hawkeyes football and men's and women's basketball scores, schedules, and game stats." />
+    <title>Hoogendoorn's Sideline</title>
+    <link rel="icon" type="image/png" href="assets/app_logo.png">
+    <link rel="apple-touch-icon" href="assets/app_logo.png">
+    <link rel="preconnect" href="https://site.api.espn.com" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./tampa-theme.css" />
+    <script defer src="./app.js"></script>
+    <script defer src="./hero-carousel.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Hoogendoorn's Sideline home">
+          <img class="brand-mark" src="./assets/app_logo.png" alt="" aria-hidden="true" />
+          <span class="brand-copy"><strong>HOOGENDOORN'S</strong><small>SIDELINE</small></span>
+        </a>
+        <div class="header-actions">
+          <span class="live-indicator" hidden><i></i> LIVE SCORES</span>
+          <button class="icon-button" id="settings-button" aria-label="Open settings" title="Settings">
+            <span class="settings-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="gold-rule"></span> IOWA HAWKEYES · GAME DAY, EVERY DAY</div>
+            <h1 id="page-title">Iowa.<br /><em>Three teams.</em><br />One sideline.</h1>
+            <p>Football. Men's basketball. Women's basketball.</p>
+          </div>
+          <div class="hero-ball" data-hero-carousel role="region" aria-roledescription="carousel" aria-label="Iowa Hawkeyes artwork" tabindex="0">
+            <div class="hero-carousel-track" data-carousel-track>
+              <div class="hero-carousel-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 6"><img src="./assets/hawks1.png" alt="Iowa Hawkeyes artwork, image 1 of 6" fetchpriority="high" /></div>
+              <div class="hero-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 6" aria-hidden="true"><img src="./assets/hawks2.png" alt="Iowa Hawkeyes artwork, image 2 of 6" loading="lazy" /></div>
+              <div class="hero-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 6" aria-hidden="true"><img src="./assets/hawks3.png" alt="Iowa Hawkeyes artwork, image 3 of 6" loading="lazy" /></div>
+              <div class="hero-carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 6" aria-hidden="true"><img src="./assets/hawks4.png" alt="Iowa Hawkeyes artwork, image 4 of 6" loading="lazy" /></div>
+              <div class="hero-carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 6" aria-hidden="true"><img src="./assets/hawks5.png" alt="Iowa Hawkeyes artwork, image 5 of 6" loading="lazy" /></div>
+              <div class="hero-carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 6" aria-hidden="true"><img src="./assets/hawks6.png" alt="Iowa Hawkeyes artwork, image 6 of 6" loading="lazy" /></div>
+            </div>
+            <div class="hero-carousel-dots" role="group" aria-label="Choose an image">
+              <button class="hero-carousel-dot is-active" type="button" data-carousel-dot="0" aria-label="Show image 1 of 6" aria-pressed="true"></button>
+              <button class="hero-carousel-dot" type="button" data-carousel-dot="1" aria-label="Show image 2 of 6" aria-pressed="false"></button>
+              <button class="hero-carousel-dot" type="button" data-carousel-dot="2" aria-label="Show image 3 of 6" aria-pressed="false"></button>
+              <button class="hero-carousel-dot" type="button" data-carousel-dot="3" aria-label="Show image 4 of 6" aria-pressed="false"></button>
+              <button class="hero-carousel-dot" type="button" data-carousel-dot="4" aria-label="Show image 5 of 6" aria-pressed="false"></button>
+              <button class="hero-carousel-dot" type="button" data-carousel-dot="5" aria-label="Show image 6 of 6" aria-pressed="false"></button>
+            </div>
+          </div>
+          <div class="hero-grain" aria-hidden="true"></div>
+        </section>
+
+        <section class="scoreboard-section" aria-label="Iowa Hawkeyes scoreboard">
+          <div class="section-heading">
+            <div><div class="eyebrow"><span class="gold-rule"></span> THE SCOREBOARD</div><h2>Game day <span>central</span></h2></div>
+            <div class="score-controls"><button class="upcoming-button" id="upcoming-button" type="button" hidden>All upcoming</button><label class="date-control"><span class="sr-only">Select game date</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/></svg><input id="game-date" type="date" /></label></div>
+          </div>
+
+          <div class="team-pills" role="group" aria-label="Filter games by Iowa team">
+            <button class="team-pill active" type="button" data-league="mens-college-basketball" style="--team-accent:#ffcd00" aria-pressed="true">MEN'S <b>BASKETBALL</b></button>
+            <button class="team-pill active" type="button" data-league="womens-college-basketball" style="--team-accent:#ffcd00" aria-pressed="true">WOMEN'S <b>BASKETBALL</b></button>
+            <button class="team-pill active" type="button" data-league="college-football" style="--team-accent:#ffcd00" aria-pressed="true">IOWA <b>FOOTBALL</b></button>
+            <details class="team-filter" id="favorites-filter" data-team-name="Favorites" style="--team-accent:#ffcd00" hidden>
+              <summary class="team-pill"><span>FAVORITES</span><span class="filter-count" aria-hidden="true">0/0</span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+              <div class="sport-filter-menu" role="group" aria-label="Favorite teams">
+                <label class="sport-filter-option select-all-option"><input type="checkbox" class="select-all-favorites" /> Select all</label>
+                <div id="favorite-filter-options"></div>
+              </div>
+            </details>
+          </div>
+          <p id="favorite-filter-status" class="favorite-filter-status" role="alert" hidden></p>
+
+          <div class="refresh-note" id="refresh-note" aria-live="polite"><span class="refresh-spinner"></span><span id="refresh-message">Pull down to refresh scores</span></div>
+          <div class="game-list" id="game-list" aria-live="polite" aria-busy="true">
+            <div class="loading-card"><span class="refresh-spinner"></span><span>Finding Iowa games…</span></div>
+          </div>
+          <p class="data-note">Scores and stats from ESPN · Updated <span id="updated-time">—</span></p>
+        </section>
+      </main>
+      <footer><span class="footer-mark">IA</span><span>MADE FOR HAWKEYE FANS</span><span class="footer-line"></span><span class="footer-cheer">GO HAWKS!</span></footer>
+    </div>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog" class="dialog-top"><div><div class="eyebrow"><span class="gold-rule"></span> YOUR PREFERENCES</div><h2 id="settings-title">Settings</h2></div><button class="icon-button close-button" aria-label="Close settings">×</button></form>
+      <div class="setting-row"><div><strong>Time zone</strong><p>Show game times in your local zone.</p></div><select id="timezone-select" aria-label="Time zone"><option value="ET">Eastern (ET)</option><option value="CT">Central (CT)</option><option value="MT">Mountain (MT)</option><option value="PT">Pacific (PT)</option></select></div>
+      <section class="favorite-settings" aria-labelledby="favorites-title">
+        <h3 id="favorites-title">Favorite teams</h3>
+        <p>Add teams from the NFL, MLB, or NHL to your scoreboard.</p>
+        <label for="favorite-league">League</label>
+        <select id="favorite-league"><option value="">Choose a league</option><option value="nfl">NFL</option><option value="mlb">MLB</option><option value="nhl">NHL</option></select>
+        <label for="favorite-search">Search teams</label>
+        <input id="favorite-search" type="search" placeholder="Type a team name" disabled />
+        <label for="favorite-team">Team</label>
+        <select id="favorite-team" disabled><option value="">Choose a league first</option></select>
+        <button id="favorite-add" type="button" disabled>Add favorite</button>
+        <p id="favorite-status" role="status" aria-live="polite"></p>
+        <ul id="favorite-list" aria-label="Saved favorite teams"></ul>
+      </section>
+      <p class="dialog-foot">Your choice is saved on this device.</p>
+    </dialog>
+    <div class="pull-indicator" id="pull-indicator" aria-hidden="true"><span class="refresh-spinner"></span> Refreshing scores</div>
+  </body>
+</html>
